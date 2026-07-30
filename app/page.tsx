@@ -18,10 +18,10 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const heroImageSrc = "replace this";
-const aboutImageSrc = "replace this";
-const whatsappHref = "replace this";
-const mapEmbedSrc = "replace this";
+const heroImageSrc = "/images/about.jpeg";
+const aboutImageSrc = "/images/about.jpeg";
+const whatsappHref = "https://wa.me/27739183465";
+const googleMapsHref = "https://maps.app.goo.gl/ei4hbTx2HUVhBWPJA";
 
 const phoneNumber = "073 918 3465";
 const phoneHref = "tel:+27739183465";
@@ -78,6 +78,7 @@ const navItems = [
 function isPlaceholder(value: string) {
   return value.trim().toLowerCase() === "replace this";
 }
+
 
 function SectionHeading({
   eyebrow,
@@ -168,14 +169,14 @@ function PlaceholderImage({
 
   if (!isPlaceholder(src)) {
     return (
-      <div className={`${baseClassName} min-h-[320px] sm:min-h-[420px]`}>
+      <div className={`${baseClassName} min-h-[320px] bg-white p-4 sm:min-h-[420px] sm:p-6`}>
         <Image
           src={src}
           alt={title}
           fill
           priority={priority}
           sizes="(min-width: 1024px) 40vw, 100vw"
-          className="object-cover"
+          className="rounded-[1.5rem] object-contain object-center p-2"
         />
       </div>
     );
@@ -183,11 +184,11 @@ function PlaceholderImage({
 
   return (
     <div
-      className={`${baseClassName} min-h-[320px] sm:min-h-[420px] bg-[radial-gradient(circle_at_top,rgba(30,136,229,0.18),transparent_40%),linear-gradient(135deg,#eaf4ff_0%,#ffffff_55%,#fdf6f6_100%)]`}
+      className={`${baseClassName} min-h-[320px] bg-[radial-gradient(circle_at_top,rgba(30,136,229,0.18),transparent_40%),linear-gradient(135deg,#eaf4ff_0%,#ffffff_55%,#fdf6f6_100%)] p-4 sm:min-h-[420px] sm:p-6`}
       aria-label={title}
     >
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,59,117,0.05),rgba(11,59,117,0.16))]" />
-      <div className="relative flex h-full min-h-[320px] items-end p-6 sm:min-h-[420px]">
+      <div className="relative flex h-full min-h-[320px] items-end sm:min-h-[420px]">
         <div className="max-w-xs rounded-2xl border border-white/70 bg-white/80 p-5 shadow-soft backdrop-blur">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bright">Image placeholder</p>
           <h3 className="mt-2 text-xl font-semibold text-slate-950">{title}</h3>
@@ -518,32 +519,6 @@ export default function Page() {
         </div>
       </MotionSection>
 
-      <MotionSection className="container-page pt-20 sm:pt-28">
-        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-start">
-          <div>
-            <SectionHeading
-              eyebrow="Areas We Service"
-              title="We proudly serve surrounding residential and commercial areas."
-              description="If you need a fast response, dependable workmanship, and a clear communication process, BB Plumbing & Handy Man is ready to assist."
-            />
-          </div>
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-            <div className="flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-bright">
-                <MapPin className="h-5 w-5" />
-              </div>
-              <div>
-                <p className="text-base font-semibold text-slate-950">Service coverage</p>
-                <p className="text-sm text-slate-600">Residential and commercial callouts</p>
-              </div>
-            </div>
-            <p className="mt-5 text-sm leading-6 text-slate-600">
-              We focus on surrounding areas and respond to planned work and urgent service requests alike.
-            </p>
-          </div>
-        </div>
-      </MotionSection>
-
       <MotionSection id="contact" className="container-page pt-20 sm:pt-28">
         <SectionHeading
           eyebrow="Contact"
@@ -597,36 +572,37 @@ export default function Page() {
           </div>
 
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft">
-            {isPlaceholder(mapEmbedSrc) ? (
-              <div className="flex min-h-[420px] flex-col justify-between bg-[linear-gradient(180deg,rgba(11,59,117,0.04),rgba(30,136,229,0.06))] p-6 sm:min-h-[520px]">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bright">Map placeholder</p>
-                  <h3 className="mt-2 text-2xl font-semibold text-slate-950">Google Map embed goes here</h3>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
-                    Replace the map embed link with your live Google Maps URL. The section is already styled for a large, responsive embed.
-                  </p>
-                </div>
+            <div className="flex min-h-[420px] flex-col justify-between bg-[linear-gradient(180deg,rgba(11,59,117,0.04),rgba(30,136,229,0.06))] p-6 sm:min-h-[520px]">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bright">Service areas</p>
+                <h3 className="mt-2 text-2xl font-semibold text-slate-950">Local support across major Gauteng service zones</h3>
+                <p className="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+                  From Pretoria to Boksburg, Krugersdorp, Johannesburg suburbs, and the surrounding areas, we provide responsive plumbing and handyman services for homes, businesses, and emergency callouts.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div className="rounded-3xl border border-white/80 bg-white p-5 shadow-card">
                   <div className="flex items-center gap-3">
                     <div className="grid h-10 w-10 place-items-center rounded-2xl bg-navy text-white">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-950">Google Maps embed</p>
-                      <p className="text-sm text-slate-600">Set the source URL when ready</p>
+                      <p className="text-sm font-semibold text-slate-950">Areas we service</p>
+                      <p className="text-sm text-slate-600">Pretoria, Boksburg, Krugersdorp, Johannesburg suburbs, and surroundings</p>
                     </div>
                   </div>
                 </div>
+                <a
+                  href={googleMapsHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-navy px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#092f5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bright focus-visible:ring-offset-2"
+                >
+                  <MapPin className="h-4 w-4" />
+                  Open in Google Maps
+                </a>
               </div>
-            ) : (
-              <iframe
-                title="BB Plumbing & Handy Man location map"
-                src={mapEmbedSrc}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-[420px] w-full border-0 sm:h-[520px]"
-              />
-            )}
+            </div>
           </div>
         </div>
       </MotionSection>
