@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0b3b75;
+  --bright: #1e88e5;
+  --accent: #d32f2f;
+  --text: #0f172a;
+  --muted: #5b6475;
+  --surface: #ffffff;
+  --bg: #f7fbff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(30, 136, 229, 0.06), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+}
+
+::selection {
+  background: rgba(30, 136, 229, 0.16);
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-card {
+  @apply rounded-3xl border border-slate-200 bg-white shadow-soft;
+}
+
+.glass-line {
+  background: linear-gradient(90deg, transparent, rgba(30, 136, 229, 0.25), transparent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
