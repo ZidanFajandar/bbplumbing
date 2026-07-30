@@ -31,16 +31,22 @@ const serviceGroups = [
   {
     title: "Plumbing",
     icon: <Droplets className="h-5 w-5" />,
+    imageSrc: "/images/plumbing.avif",
+    imageAlt: "Plumbing service image placeholder",
     items: ["Geyser", "Burst Pipe Repairs", "Blocked Drains", "Leaking Taps", "No Hot Water", "Valve Repairs"],
   },
   {
     title: "Handyman",
     icon: <Hammer className="h-5 w-5" />,
+    imageSrc: "/images/handyman.avif",
+    imageAlt: "Handyman service image placeholder",
     items: ["Roofing", "Waterproofing", "Ceilings", "Carpentry", "Tiling", "Electrical"],
   },
   {
     title: "Outdoor & Finishings",
     icon: <Sparkles className="h-5 w-5" />,
+    imageSrc: "/images/pool.webp",
+    imageAlt: "Outdoor and finishings service image placeholder",
     items: ["Garden Services", "Pool Pumps & Ponds", "Painting", "Paving"],
   },
 ];
@@ -124,30 +130,59 @@ function MotionSection({
 function ServiceCard({
   title,
   icon,
+  imageSrc,
+  imageAlt,
   items,
 }: {
   title: string;
   icon: React.ReactNode;
+  imageSrc?: string;
+  imageAlt: string;
   items: string[];
 }) {
+  const hasImage = Boolean(imageSrc?.trim());
+
   return (
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ duration: 0.2 }}
-      className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-soft transition-shadow hover:shadow-card"
+      className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft transition-shadow hover:shadow-card"
     >
-      <div className="flex items-center gap-3">
-        <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-bright">{icon}</div>
-        <h3 className="text-xl font-semibold text-slate-950">{title}</h3>
+      <div className="aspect-[16/10] border-b border-slate-100 bg-slate-50">
+        {hasImage ? (
+          <div className="relative h-full w-full bg-white p-4 sm:p-5">
+            <Image
+              src={imageSrc as string}
+              alt={imageAlt}
+              fill
+              sizes="(min-width: 1024px) 33vw, 100vw"
+              className="object-contain object-center p-2"
+            />
+          </div>
+        ) : (
+          <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_top,rgba(30,136,229,0.16),transparent_45%),linear-gradient(135deg,#eaf4ff_0%,#ffffff_56%,#fdf6f6_100%)] px-6 py-8 text-center">
+            <div className="max-w-xs rounded-2xl border border-white/70 bg-white/80 px-4 py-5 shadow-sm backdrop-blur">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bright">Image placeholder</p>
+              <h4 className="mt-2 text-base font-semibold text-slate-950">{title} image</h4>
+              <p className="mt-2 text-sm leading-6 text-slate-600">Drop your photo in `public/images` and set the path here.</p>
+            </div>
+          </div>
+        )}
       </div>
-      <ul className="mt-5 grid gap-3 text-sm text-slate-600">
-        {items.map((item) => (
-          <li key={item} className="flex items-start gap-2">
-            <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="p-6">
+        <div className="flex items-center gap-3">
+          <div className="grid h-11 w-11 place-items-center rounded-2xl bg-blue-50 text-bright">{icon}</div>
+          <h3 className="text-xl font-semibold text-slate-950">{title}</h3>
+        </div>
+        <ul className="mt-5 grid gap-3 text-sm text-slate-600">
+          {items.map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </motion.article>
   );
 }
@@ -426,7 +461,14 @@ export default function Page() {
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {serviceGroups.map((group) => (
-            <ServiceCard key={group.title} title={group.title} icon={group.icon} items={group.items} />
+            <ServiceCard
+              key={group.title}
+              title={group.title}
+              icon={group.icon}
+              imageSrc={group.imageSrc}
+              imageAlt={group.imageAlt}
+              items={group.items}
+            />
           ))}
         </div>
       </MotionSection>
