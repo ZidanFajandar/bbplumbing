@@ -581,17 +581,7 @@ export default function Page() {
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div className="rounded-3xl border border-white/80 bg-white p-5 shadow-card">
-                  <div className="flex items-center gap-3">
-                    <div className="grid h-10 w-10 place-items-center rounded-2xl bg-navy text-white">
-                      <MapPin className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-slate-950">Areas we service</p>
-                      <p className="text-sm text-slate-600">Pretoria, Boksburg, Krugersdorp, Johannesburg suburbs, and surroundings</p>
-                    </div>
-                  </div>
-                </div>
+                
                 <a
                   href={googleMapsHref}
                   target="_blank"
