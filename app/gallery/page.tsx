@@ -4,14 +4,14 @@ import Link from "next/link";
 import { Bath, ChevronLeft, Image as ImageIcon } from "lucide-react";
 
 const galleryItems = [
-  { imageSrc: "/images/g1.txt", imageAlt: "Gallery image 1" },
-  { imageSrc: "/images/g2.txt", imageAlt: "Gallery image 2" },
-  { imageSrc: "/images/g3.txt", imageAlt: "Gallery image 3" },
-  { imageSrc: "/images/g4.txt", imageAlt: "Gallery image 4" },
-  { imageSrc: "/images/g5.txt", imageAlt: "Gallery image 5" },
-  { imageSrc: "/images/g6.txt", imageAlt: "Gallery image 6" },
-  { imageSrc: "/images/g7.txt", imageAlt: "Gallery image 7" },
-  { imageSrc: "/images/g8.txt", imageAlt: "Gallery image 8" },
+  { imageSrc: "/images/g1.jpeg", imageAlt: "Gallery image 1" },
+  { imageSrc: "/images/g2.jpeg", imageAlt: "Gallery image 2" },
+  { imageSrc: "/images/g3.jpeg", imageAlt: "Gallery image 3" },
+  { imageSrc: "/images/g4.jpeg", imageAlt: "Gallery image 4" },
+  { imageSrc: "/images/g5.jpeg", imageAlt: "Gallery image 5" },
+  { imageSrc: "/images/g6.jpeg", imageAlt: "Gallery image 6" },
+  { imageSrc: "/images/g7.jpeg", imageAlt: "Gallery image 7" },
+  { imageSrc: "/images/g8.jpeg", imageAlt: "Gallery image 8" },
 ];
 
 export const metadata: Metadata = {
